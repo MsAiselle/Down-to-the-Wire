@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Down to the Wire: Secret Agent Training</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (100% Inline - Projector-Ready Tactical Dark UI)
+       ===================================================================== */
+    :root {
+      --bg-deep: #060913;
+      --bg-surface: #0d1324;
+      --bg-panel: #11192f;
+      --bg-card: #16213d;
+      --border: #243356;
+      --border-bright: #334a7c;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --cyan: #22d3ee;
+      --cyan-dark: #0891b2;
+      --amber: #f59e0b;
+      --amber-light: #fcd34d;
+      --green: #22c55e;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-lg: 0 18px 40px -10px rgba(0, 0, 0, 0.75);
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.08), transparent 35%),
+        radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.06), transparent 40%),
+        linear-gradient(rgba(36, 51, 86, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 51, 86, 0.16) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       HEADER BAR
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 19, 36, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cyan), #2563eb);
+      color: #060913;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--amber-light);
+    }
+
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #d8b4fe;
+    }
+
+    .badge-cyan {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--cyan);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .btn:hover {
+      background: #1f2d52;
+      border-color: var(--border-bright);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      border-color: transparent;
+      color: #060913;
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-cyan:hover {
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+    }
+
+    .btn-cyan-outline {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.5);
+      color: var(--cyan);
+    }
+
+    .btn-cyan-outline:hover {
+      background: rgba(34, 211, 238, 0.24);
+    }
+
+    .btn-amber-outline {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--amber-light);
+    }
+
+    .btn-amber-outline:hover {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    .btn-purple-outline {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+    }
+
+    .btn-purple-outline:hover {
+      background: rgba(168, 85, 247, 0.24);
+    }
+
+    .btn-danger-outline {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .btn-danger-outline:hover {
+      background: rgba(239, 68, 68, 0.26);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      border-color: transparent;
+      color: #052e16;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-green:hover {
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+    }
+
+    /* =====================================================================
+       SCOREBOARD BAR
+       ===================================================================== */
+    .scoreboard-bar {
+      background: rgba(13, 19, 36, 0.78);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      min-width: 120px;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .score-pill.active {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.15);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .score-pill-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .score-pill.active .score-pill-name {
+      color: var(--amber-light);
+    }
+
+    .score-pill-val {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--cyan);
+      background: rgba(6, 9, 19, 0.55);
+      padding: 1px 8px;
+      border-radius: 7px;
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER & SCREENS
+       ===================================================================== */
+    .main-container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+    }
+
+    .textarea {
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .divider {
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    /* Setup Grid */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .teams-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      color: #cbd5e1;
+      padding: 6px 0;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .btn-launch {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius-md);
+    }
+
+    /* =====================================================================
+       PHASE 1: MEMORIZE CARDS GRID (VISUAL COLOR ONLY - NO COLOR NAMES)
+       ===================================================================== */
+    .phase-banner {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .phase-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .phase-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .phase-meta strong {
+      color: var(--amber-light);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1050px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .word-card {
+      position: relative;
+      background: linear-gradient(180deg, #16223e 0%, #10192e 100%);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 14px 16px;
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.7);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      overflow: hidden;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-bright);
+    }
+
+    .word-card-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+    }
+
+    .word-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .color-dot-lg {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .word-card-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .listen-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       PHASE 2: TACTICAL BOMB DEVICE & GLOSSY HORIZONTAL WIRES
+       ===================================================================== */
+    .device-housing {
+      background: linear-gradient(180deg, #1b2436 0%, #0f1522 100%);
+      border: 3px solid #334155;
+      border-radius: 24px;
+      padding: 18px 20px 22px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 22px 50px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .device-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #070b14;
+      border: 1px solid #263248;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .status-led {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--red);
+      box-shadow: 0 0 12px var(--red);
+      animation: ledPulse 1.3s ease-in-out infinite;
+    }
+
+    .status-led.safe {
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: none;
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+
+    .device-status-text {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: #111827;
+      border: 1px solid var(--amber);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--amber-light);
+      letter-spacing: 0.04em;
+    }
+
+    .countdown-badge.urgent {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      animation: urgentBlink 0.55s ease-in-out infinite;
+    }
+
+    @keyframes urgentBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .progress-slots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-slot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px dashed #475569;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    .progress-slot.filled {
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.85);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Visual Reveal Answer Banner (NO color names) */
+    .reveal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+    }
+
+    .reveal-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Glossy Wire Rows */
+    .wires-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wire-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 6px 8px;
+      border-radius: 14px;
+      background: rgba(6, 9, 19, 0.55);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .wire-row:hover:not(.wire-cut) {
+      transform: scale(1.01);
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .wire-row.reveal-next {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.14);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+    }
+
+    .wire-terminal {
+      width: 24px;
+      height: 36px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #64748b 0%, #334155 50%, #1e293b 100%);
+      border: 1px solid #94a3b8;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .wire-cable-wrap {
+      flex: 1;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 0 2px;
+    }
+
+    .wire-half {
+      flex: 1;
+      height: 20px;
+      border-radius: 4px;
+      position: relative;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      box-shadow:
+        inset 0 5px 7px rgba(255, 255, 255, 0.42),
+        inset 0 -5px 8px rgba(0, 0, 0, 0.48),
+        0 6px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .wire-gap {
+      width: 0;
+      transition: width 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wire-row.wire-cut {
+      cursor: default;
+      opacity: 0.72;
+      background: rgba(6, 9, 19, 0.3);
+    }
+
+    .wire-row.wire-cut .wire-half.left {
+      transform: translateX(-8px) rotate(-3deg);
+      transform-origin: left center;
+    }
+
+    .wire-row.wire-cut .wire-half.right {
+      transform: translateX(8px) rotate(3deg);
+      transform-origin: right center;
+    }
+
+    .wire-row.wire-cut .wire-gap {
+      width: 56px;
+    }
+
+    .cut-icon {
+      opacity: 0;
+      font-size: 20px;
+      transition: opacity 0.2s ease;
+    }
+
+    .wire-row.wire-cut .cut-icon {
+      opacity: 1;
+    }
+
+    .wire-snip-btn {
+      margin-left: 10px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .wire-row.wire-cut .wire-snip-btn {
+      border-color: transparent;
+      color: #64748b;
+    }
+
+    /* Spark & Shake Animations */
+    .spark-burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 45%, transparent 72%);
+      pointer-events: none;
+      animation: sparkFade 0.4s ease-out forwards;
+      z-index: 5;
+    }
+
+    @keyframes sparkFade {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
+    }
+
+    .shake {
+      animation: deviceShake 0.48s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes deviceShake {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+
+    /* =====================================================================
+       VICTORY / MISSION REPORT & LEADERBOARD
+       ===================================================================== */
+    .victory-hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .victory-hero h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      color: var(--amber-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 0 24px rgba(245, 158, 11, 0.35);
+    }
+
+    .leaderboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .rank-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .rank-card.winner {
+      border-color: var(--amber);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), var(--bg-panel));
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.22);
+    }
+
+    .rank-badge-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .rank-card.winner .rank-badge-icon {
+      background: var(--amber);
+      color: #060913;
+    }
+
+    .rank-score {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .rank-card.winner .rank-score {
+      color: var(--amber-light);
+    }
+
+    /* =====================================================================
+       iPad TEACHER CUE COMPANION MODE
+       ===================================================================== */
+    .cue-item-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cue-num-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       CUSTOM IN-PAGE MODAL (NEVER EXITS FULLSCREEN)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      animation: modalPop 0.18s ease-out;
+    }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.93) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      font-size: 15px;
+      color: #e2e8f0;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div class="brand-text">
+        <h1>Down to the Wire</h1>
+        <span>Secret Agent Training</span>
+      </div>
+    </div>
+
+    <div id="game-header-controls" class="header-group hidden">
+      <span id="task-badge" class="badge badge-amber">Round 1 • Task #1</span>
+      <span id="header-room-badge" class="badge badge-purple" title="iPad Teacher Cue Room Code">ROOM: ----</span>
+      <button id="btn-teacher-cue" type="button" class="btn btn-sm btn-cyan-outline">📋 Teacher Cue</button>
+      <button id="btn-open-ipad-cue" type="button" class="btn btn-sm btn-purple-outline">📱 iPad Cue</button>
+    </div>
+
+    <div class="header-group">
+      <button id="btn-mute" type="button" class="btn btn-sm" title="Mute / Unmute Sound Effects">🔊 SFX On</button>
+      <button id="btn-fullscreen" type="button" class="btn btn-sm" title="Toggle Fullscreen">⛶ Fullscreen</button>
+      <button id="btn-end-mission" type="button" class="btn btn-sm btn-danger-outline hidden">🛑 End Mission</button>
+    </div>
+  </header>
+
+  <!-- ==================== LIVE SCOREBOARD BAR ==================== -->
+  <div id="scoreboard-bar" class="scoreboard-bar hidden"></div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-container">
+
+    <!-- ==================== SCREEN 1: SETUP ==================== -->
+    <section id="screen-setup">
+      <div class="setup-grid">
+        <!-- Left Panel: Word Bank & Presets -->
+        <div class="panel">
+          <div class="panel-title">📝 Mission Word / Sentence Bank</div>
+          <div class="panel-sub">Enter one word, phrase, or sentence per line (10+ recommended).</div>
+
+          <textarea id="word-bank-input" class="textarea" placeholder="Enter one phrase or sentence per line..."></textarea>
+
+          <div class="row-between" style="margin-top: 8px;">
+            <span id="word-count-label" style="font-family: var(--font-mono); font-size: 12px; color: var(--cyan);">0 items loaded</span>
+            <div class="row-flex">
+              <button id="btn-load-sample" type="button" class="btn btn-sm btn-cyan-outline">Load Samples</button>
+              <button id="btn-clear-words" type="button" class="btn btn-sm btn-danger-outline">Clear All</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Save & Load Word Lists (localStorage) -->
+          <div class="field-label">💾 Save & Load Word List Presets</div>
+          <div class="row-flex" style="margin-bottom: 8px;">
+            <input id="preset-name-input" type="text" class="input" style="flex: 1; min-width: 170px;" maxlength="40" placeholder="Preset name (e.g., Unit 3 Animals)" />
+            <button id="btn-save-preset" type="button" class="btn btn-sm btn-cyan-outline">Save Preset</button>
+          </div>
+          <div class="row-flex">
+            <select id="preset-select" class="select" style="flex: 1; min-width: 170px;">
+              <option value="">-- Select Saved Preset --</option>
+            </select>
+            <button id="btn-load-preset" type="button" class="btn btn-sm">Load</button>
+            <button id="btn-delete-preset" type="button" class="btn btn-sm btn-danger-outline">Delete</button>
+          </div>
+        </div>
+
+        <!-- Right Panel: Teams, Options & Launch -->
+        <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div>
+            <div class="panel-title">🎮 Teams & Mission Settings</div>
+            <div class="panel-sub">Configure 2–6 groups, fair round progression, and tactical options.</div>
+
+            <!-- Team Count -->
+            <div class="row-between" style="margin-bottom: 8px;">
+              <label for="group-count-select" class="field-label" style="margin: 0;">Number of Groups</label>
+              <select id="group-count-select" class="select" style="width: auto; min-width: 120px;">
+                <option value="2">2 Groups</option>
+                <option value="3">3 Groups</option>
+                <option value="4" selected>4 Groups</option>
+                <option value="5">5 Groups</option>
+                <option value="6">6 Groups</option>
+              </select>
+            </div>
+            <div id="group-names-container" class="teams-grid" style="margin-bottom: 14px;"></div>
+
+            <div class="divider"></div>
+
+            <!-- Difficulty / Auto-Increase -->
+            <div style="margin-bottom: 12px;">
+              <label for="difficulty-select" class="field-label">Sequence Length (Per Task)</label>
+              <select id="difficulty-select" class="select">
+                <option value="auto" selected>Auto-Increase by Round (R1=2, R2=3, R3=4...)</option>
+                <option value="2">Fixed: 2 Sentences</option>
+                <option value="3">Fixed: 3 Sentences</option>
+                <option value="4">Fixed: 4 Sentences</option>
+                <option value="5">Fixed: 5 Sentences</option>
+                <option value="6">Fixed: 6 Sentences</option>
+              </select>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 5px;">
+                Fair round mode: every group gets the exact same sequence length before incrementing.
+              </div>
+            </div>
+
+            <!-- Timer & Decoys -->
+            <div class="options-grid" style="margin-bottom: 8px;">
+              <div>
+                <label for="timer-select" class="field-label">Countdown Timer</label>
+                <select id="timer-select" class="select">
+                  <option value="0" selected>Off</option>
+                  <option value="15">15 seconds</option>
+                  <option value="30">30 seconds</option>
+                  <option value="45">45 seconds</option>
+                </select>
+              </div>
+              <div>
+                <label for="decoy-select" class="field-label">Decoy / Extra Wires</label>
+                <select id="decoy-select" class="select">
+                  <option value="0" selected>0 Extra Wires</option>
+                  <option value="1">1 Extra Wire</option>
+                  <option value="2">2 Extra Wires</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <input id="shuffle-wires-toggle" type="checkbox" checked />
+              <span>Shuffle wire positions every task</span>
+            </label>
+
+            <div class="divider"></div>
+
+            <!-- iPad Companion Mode Entry -->
+            <div class="row-between">
+              <div style="font-size: 12px; color: var(--text-muted);">
+                iPad Cue Room: <strong id="setup-room-code" style="font-family: var(--font-mono); color: #d8b4fe; letter-spacing: 0.08em;">----</strong>
+              </div>
+              <button id="btn-launch-cue-mode" type="button" class="btn btn-sm btn-purple-outline">📱 Teacher Cue (iPad)</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button id="btn-start-mission" type="button" class="btn btn-cyan btn-launch">🚀 Start Mission</button>
+            <button id="btn-start-practice" type="button" class="btn btn-amber-outline" style="width: 100%; padding: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">
+              🎯 Practice Round (Round 0)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: PHASE 1 - MEMORIZE ==================== -->
+    <section id="screen-listen" class="hidden">
+      <div class="phase-banner">
+        <div>
+          <div class="phase-heading">🎧 Phase 1: Listen &amp; Memorize</div>
+          <div class="phase-meta">
+            Active Team: <strong id="listen-team-name">Team 1</strong> — Listen carefully and remember the exact color order for <strong id="listen-seq-count">2</strong> items.
+          </div>
+        </div>
+        <div class="row-flex">
+          <button id="btn-play-sequence" type="button" class="btn btn-cyan-outline">🔊 Read Sequence Aloud</button>
+        </div>
+      </div>
+
+      <div id="cards-grid" class="cards-grid"></div>
+
+      <div class="listen-cta-bar">
+        <button id="btn-go-to-wires" type="button" class="btn btn-cyan" style="padding: 14px 28px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.05em;">
+          ✂️ Proceed to Defuse Wires →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: PHASE 2 - CUT THE WIRES ==================== -->
+    <section id="screen-wires" class="hidden">
+      <div class="phase-banner">
+        <div>
+          <div class="phase-heading">✂️ Phase 2: Cut the Wires</div>
+          <div class="phase-meta">
+            Active Team: <strong id="wires-team-name">Team 1</strong> — Cut the wires in the exact color order you heard.
+          </div>
+        </div>
+        <div class="row-flex">
+          <button id="btn-undo-wire" type="button" class="btn btn-sm btn-amber-outline">↩ Undo Last Wire</button>
+          <button id="btn-reset-wires" type="button" class="btn btn-sm">↻ Reset Wires</button>
+          <button id="btn-reveal-answer" type="button" class="btn btn-sm btn-cyan-outline">👁 Reveal Answer</button>
+          <button id="btn-back-to-listen" type="button" class="btn btn-sm">← Back to Words</button>
+        </div>
+      </div>
+
+      <div id="device-housing" class="device-housing">
+        <div class="device-top">
+          <div class="row-flex">
+            <div id="status-led" class="status-led"></div>
+            <div id="device-status-text" class="device-status-text">DEVICE ARMED</div>
+          </div>
+
+          <div class="row-flex">
+            <div id="countdown-badge" class="countdown-badge hidden">
+              ⏱ <span id="countdown-value">30</span>s
+            </div>
+            <div id="wire-progress-slots" class="progress-slots"></div>
+          </div>
+        </div>
+
+        <!-- Visual-only Answer Reveal Banner (NO color names) -->
+        <div id="reveal-answer-bar" class="reveal-bar hidden">
+          <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--cyan); text-transform: uppercase;">Sequence:</span>
+          <div id="reveal-swatches" class="row-flex"></div>
+        </div>
+
+        <div id="wires-container" class="wires-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: MISSION REPORT / VICTORY ==================== -->
+    <section id="screen-victory" class="hidden">
+      <div class="victory-hero">
+        <div class="badge badge-amber" style="margin-bottom: 10px;">Mission Report</div>
+        <h2>Training Complete!</h2>
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 14px;">
+          Total Devices Defused: <strong id="victory-total-tasks" style="color: var(--cyan); font-family: var(--font-mono);">0</strong>
+        </p>
+      </div>
+
+      <div id="victory-leaderboard" class="leaderboard-grid"></div>
+
+      <div class="row-flex" style="justify-content: center;">
+        <button id="btn-play-again" type="button" class="btn btn-cyan" style="padding: 13px 24px; font-size: 15px;">🔄 Play Again (Same Teams)</button>
+        <button id="btn-back-to-setup" type="button" class="btn" style="padding: 13px 24px; font-size: 15px;">⚙ Back to Setup</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: iPad TEACHER CUE COMPANION ==================== -->
+    <section id="screen-cue-companion" class="hidden">
+      <div class="panel" style="max-width: 760px; margin: 0 auto 16px;">
+        <div class="row-between" style="margin-bottom: 12px;">
+          <div>
+            <span class="badge badge-purple" style="margin-bottom: 6px;">📱 iPad Companion Mode</span>
+            <h2 style="font-size: 22px; font-weight: 900; color: #fff;">Live Teacher Cue</h2>
+          </div>
+          <button id="btn-exit-cue-mode" type="button" class="btn btn-sm">← Back to Setup</button>
+        </div>
+
+        <div class="row-flex">
+          <input id="cue-room-input" type="text" class="input" maxlength="4" placeholder="CODE"
+            style="width: 120px; text-align: center; font-family: var(--font-mono); font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.14em;" />
+          <button id="btn-connect-cue-room" type="button" class="btn btn-purple-outline">Connect Room</button>
+          <span id="cue-sync-status" style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">Not connected</span>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width: 760px; margin: 0 auto;">
+        <div class="row-between" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;">
+          <div>
+            <div id="cue-live-round" style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--amber-light); text-transform: uppercase;">Waiting for host...</div>
+            <div id="cue-live-team" style="font-size: 22px; font-weight: 900; color: #fff;">--</div>
+          </div>
+          <button id="btn-cue-read-all" type="button" class="btn btn-cyan-outline">🔊 Read Aloud</button>
+        </div>
+
+        <div class="field-label">Color Order (Visual Only)</div>
+        <div id="cue-live-swatches" class="row-flex" style="margin-bottom: 16px;"></div>
+
+        <div id="cue-live-items" style="display: flex; flex-direction: column; gap: 10px;">
+          <p style="color: var(--text-muted); font-size: 14px;">Enter the 4-letter Room Code shown on the classroom screen to sync live.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CUSTOM IN-PAGE MODAL ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div id="modal-title" class="modal-title">Notice</div>
+        <button id="modal-close-x" type="button" class="btn btn-sm" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== OPTIONAL FIREBASE SYNC MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const syncCtx = { db: null, user: null, appId: "default-app-id", unsubCue: null };
+
+    async function initFirebaseSync() {
+      try {
+        const appId = "down-to-the-wire";
+    const firebaseConfig = {
+      apiKey: "AIzaSyCj-HoHWMCmTjCiUfqg9GHV8pT6UboG0Zc",
+      authDomain: "down-to-the-wire-5bf0a.firebaseapp.com",
+      projectId: "down-to-the-wire-5bf0a",
+      storageBucket: "down-to-the-wire-5bf0a.firebasestorage.app",
+      messagingSenderId: "923431607319",
+      appId: "1:923431607319:web:1ee25d10153e599aad5052"
+    };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        syncCtx.db = db;
+        syncCtx.user = auth.currentUser;
+        syncCtx.appId = appId;
+      } catch (e) {
+        // Offline / local fallback works seamlessly without Firebase
+      }
+    }
+
+    window.__wireSync = {
+      async pushCue(roomCode, payload) {
+        if (!syncCtx.db || !syncCtx.user || !roomCode) return;
+        try {
+          const ref = doc(syncCtx.db, "artifacts", syncCtx.appId, "public", "data", "teacherCues", roomCode.toUpperCase());
+          await setDoc(ref, { ...payload, updatedAt: Date.now() });
+        } catch (e) {
+          // Ignore sync failures gracefully
+        }
+      },
+      listenCue(roomCode, onData, onError) {
+        if (syncCtx.unsubCue) {
+          syncCtx.unsubCue();
+          syncCtx.unsubCue = null;
+        }
+        if (!syncCtx.db || !syncCtx.user || !roomCode) {
+          if (onError) onError("Offline / Local mode (use Teacher Cue modal on host)");
+          return;
+        }
+        const ref = doc(syncCtx.db, "artifacts", syncCtx.appId, "public", "data", "teacherCues", roomCode.toUpperCase());
+        syncCtx.unsubCue = onSnapshot(
+          ref,
+          (snap) => { if (snap.exists() && onData) onData(snap.data()); },
+          (err) => { if (onError) onError(err.message || "Sync unavailable"); }
+        );
+      }
+    };
+
+    initFirebaseSync().then(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "cue") {
+        const room = (params.get("room") || "").toUpperCase().slice(0, 4);
+        if (window.__openCueCompanion) window.__openCueCompanion(room);
+      }
+    });
+  </script>
+
+  <!-- ==================== GAME ENGINE ==================== -->
+  <script>
+    // 10 High-Contrast, Maximally Distinguishable Wire Colors (NO color name text is ever displayed to players)
+    const WIRE_COLORS = [
+      { id: "red",      hex: "#FF1744", dark: "#9B0022" }, // Pure Red
+      { id: "yellow",   hex: "#FFEA00", dark: "#9E9000" }, // Bright Yellow
+      { id: "blue",     hex: "#00B0FF", dark: "#005E91" }, // Electric Blue
+      { id: "green",    hex: "#00E676", dark: "#008242" }, // Vivid Green
+      { id: "orange",   hex: "#FF6D00", dark: "#9C3F00" }, // Bright Orange
+      { id: "purple",   hex: "#AA00FF", dark: "#5D008C" }, // Deep Purple
+      { id: "pink",     hex: "#FF4081", dark: "#991244" }, // Hot Pink
+      { id: "white",    hex: "#FFFFFF", dark: "#94A3B8" }, // Pure White
+      { id: "brown",    hex: "#8D5524", dark: "#4E2C0F" }, // Rich Brown
+      { id: "charcoal", hex: "#2D3748", dark: "#0F172A" }, // Dark Charcoal
+    ];
+
+    const DECOY_COLORS = [
+      { id: "decoy1", hex: "#00E5FF", dark: "#007A8C" }, // Bright Cyan
+      { id: "decoy2", hex: "#C6FF00", dark: "#6B8C00" }, // Neon Lime
+    ];
+
+    const PRESETS_KEY = "down_to_the_wire_presets_v1";
+
+    const DEFAULT_WORDS = [
+      "I wake up at seven o'clock every morning.",
+      "She is reading a book in the library.",
+      "We played soccer in the park yesterday.",
+      "They will visit the museum next Friday.",
+      "Please turn off the lights before you leave.",
+      "He always drinks a glass of water after lunch.",
+      "The cat is sleeping under the wooden table.",
+      "My favorite season is autumn because it is cool.",
+      "Don't forget to bring your umbrella today.",
+      "We are going to bake chocolate cookies tonight."
+    ];
+
+    const state = {
+      wordBank: [...DEFAULT_WORDS],
+      groups: [],
+      activeGroupIndex: 0,
+      difficulty: "auto",
+      roundNumber: 1,
+      taskNumber: 1,
+      isPractice: false,
+      completedGroupsInRound: new Set(),
+      tasksPassedTotal: 0,
+      currentCards: [],
+      targetSequence: [],
+      displayedWires: [],
+      cutHistory: [],
+      cutProgress: 0,
+      cutColorIds: new Set(),
+      revealAnswer: false,
+      shuffleWires: true,
+      decoyCount: 0,
+      timerSeconds: 0,
+      timerRemaining: 0,
+      timerInterval: null,
+      roomCode: generateRoomCode(),
+      cueLiveItems: [],
+      isMuted: false,
+      audioCtx: null,
+    };
+
+    function generateRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 4; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // AUDIO ENGINE (Web Audio SFX + Web Speech TTS)
+    // =========================================================================
+    function getAudioCtx() {
+      if (!state.audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) state.audioCtx = new AC();
+      }
+      if (state.audioCtx && state.audioCtx.state === "suspended") {
+        state.audioCtx.resume().catch(() => {});
+      }
+      return state.audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = "sine", volume = 0.12) {
+      if (state.isMuted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(volume, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) { /* Ignore audio errors */ }
+    }
+
+    function sfxBeep() { playTone(880, 0.08, "sine", 0.09); }
+    function sfxSnip() {
+      playTone(1400, 0.05, "sawtooth", 0.1);
+      setTimeout(() => playTone(320, 0.07, "square", 0.08), 35);
+    }
+    function sfxPass() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.18, "triangle", 0.14), idx * 95);
+      });
+    }
+    function sfxFail() {
+      [220, 175, 130].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.25, "sawtooth", 0.15), idx * 120);
+      });
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakSequenceItems(items) {
+      if (!("speechSynthesis" in window) || !items.length) return;
+      window.speechSynthesis.cancel();
+      items.forEach((txt) => {
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = "en-US";
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    // =========================================================================
+    // CUSTOM IN-PAGE MODAL
+    // =========================================================================
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.add("hidden");
+    }
+
+    function showModal(title, bodyHtml, buttons = [], opts = {}) {
+      const backdrop = document.getElementById("modal-backdrop");
+      const titleEl = document.getElementById("modal-title");
+      const bodyEl = document.getElementById("modal-body");
+      const footerEl = document.getElementById("modal-footer");
+      const closeX = document.getElementById("modal-close-x");
+
+      titleEl.textContent = title;
+      titleEl.style.color = opts.titleColor || "#fff";
+      bodyEl.innerHTML = bodyHtml;
+      closeX.classList.toggle("hidden", !!opts.hideCloseX);
+
+      footerEl.innerHTML = "";
+      buttons.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = b.primary ? "btn btn-cyan" : (b.danger ? "btn btn-danger-outline" : "btn");
+        btn.textContent = b.label;
+        btn.addEventListener("click", () => {
+          closeModal();
+          if (typeof b.onClick === "function") b.onClick();
+        });
+        footerEl.appendChild(btn);
+      });
+
+      backdrop.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // SCREENS & UI HELPERS
+    // =========================================================================
+    function showScreen(screenId) {
+      ["screen-setup", "screen-listen", "screen-wires", "screen-victory", "screen-cue-companion"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== screenId);
+      });
+      const inGame = screenId === "screen-listen" || screenId === "screen-wires";
+      document.getElementById("game-header-controls").classList.toggle("hidden", !inGame);
+      document.getElementById("scoreboard-bar").classList.toggle("hidden", !inGame);
+      document.getElementById("btn-end-mission").classList.toggle("hidden", !inGame);
+      if (screenId !== "screen-wires") stopCountdownTimer();
+    }
+
+    function updateWordCount() {
+      const lines = document.getElementById("word-bank-input").value
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      document.getElementById("word-count-label").textContent = `${lines.length} item${lines.length === 1 ? "" : "s"} loaded`;
+    }
+
+    function renderGroupInputs() {
+      const count = parseInt(document.getElementById("group-count-select").value, 10) || 4;
+      const container = document.getElementById("group-names-container");
+      const existing = Array.from(container.querySelectorAll("input")).map((el) => el.value);
+      container.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "input";
+        inp.maxLength = 24;
+        inp.value = existing[i] || `Team ${i + 1}`;
+        inp.placeholder = `Team ${i + 1}`;
+        container.appendChild(inp);
+      }
+    }
+
+    function renderScoreboard() {
+      const bar = document.getElementById("scoreboard-bar");
+      bar.innerHTML = "";
+      state.groups.forEach((g, idx) => {
+        const pill = document.createElement("div");
+        pill.className = `score-pill ${idx === state.activeGroupIndex ? "active" : ""}`;
+        pill.innerHTML = `
+          <span class="score-pill-name">${idx === state.activeGroupIndex ? "▶ " : ""}${escapeHtml(g.name)}</span>
+          <span class="score-pill-val">${g.score}</span>
+        `;
+        bar.appendChild(pill);
+      });
+    }
+
+    function updateActiveTeamLabels() {
+      const name = state.groups[state.activeGroupIndex]?.name || "Team 1";
+      document.getElementById("listen-team-name").textContent = name;
+      document.getElementById("wires-team-name").textContent = name;
+    }
+
+    // =========================================================================
+    // PRESETS (localStorage)
+    // =========================================================================
+    function getPresets() {
+      try {
+        return JSON.parse(localStorage.getItem(PRESETS_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePresets(presets) {
+      try {
+        localStorage.setItem(PRESETS_KEY, JSON.stringify(presets));
+      } catch (e) { /* Ignore storage quota errors */ }
+    }
+
+    function renderPresetsDropdown() {
+      const sel = document.getElementById("preset-select");
+      const presets = getPresets();
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Select Saved Preset --</option>';
+      Object.keys(presets).sort().forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = `${name} (${presets[name].length})`;
+        sel.appendChild(opt);
+      });
+      if (presets[prev]) sel.value = prev;
+    }
+
+    // =========================================================================
+    // COUNTDOWN TIMER
+    // =========================================================================
+    function stopCountdownTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startCountdownTimer() {
+      stopCountdownTimer();
+      const badge = document.getElementById("countdown-badge");
+      const valEl = document.getElementById("countdown-value");
+      if (!state.timerSeconds || state.timerSeconds <= 0) {
+        badge.classList.add("hidden");
+        return;
+      }
+      state.timerRemaining = state.timerSeconds;
+      valEl.textContent = state.timerRemaining;
+      badge.className = "countdown-badge";
+
+      state.timerInterval = setInterval(() => {
+        state.timerRemaining--;
+        valEl.textContent = Math.max(0, state.timerRemaining);
+        if (state.timerRemaining <= 5 && state.timerRemaining > 0) {
+          badge.className = "countdown-badge urgent";
+          playTone(1240, 0.05, "square", 0.09);
+          setTimeout(() => playTone(1240, 0.05, "square", 0.06), 240);
+        } else if (state.timerRemaining > 5) {
+          playTone(640, 0.04, "sine", 0.05);
+        }
+        if (state.timerRemaining <= 0) {
+          stopCountdownTimer();
+          triggerMissionFailed(null, "TIME RAN OUT!");
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // GAMEPLAY LOGIC
+    // =========================================================================
+    function getSequenceLength() {
+      if (state.isPractice) return 2;
+      if (state.difficulty === "auto") {
+        // Fair round-based progression: Round 1 = 2, Round 2 = 3, Round 3 = 4, etc.
+        return Math.min(2 + (state.roundNumber - 1), 10);
+      }
+      return Math.min(parseInt(state.difficulty, 10) || 2, 10);
+    }
+
+    function markGroupTurnComplete() {
+      if (state.isPractice) return;
+      state.completedGroupsInRound.add(state.activeGroupIndex);
+      if (state.completedGroupsInRound.size >= state.groups.length) {
+        state.roundNumber += 1;
+        state.completedGroupsInRound = new Set();
+      }
+    }
+
+    function pushTeacherCueSync() {
+      if (!window.__wireSync) return;
+      const items = state.targetSequence.map((ci) => ({
+        text: state.currentCards[ci].text,
+        hex: state.currentCards[ci].colorObj.hex,
+      }));
+      window.__wireSync.pushCue(state.roomCode, {
+        roundLabel: state.isPractice ? "Round 0 • Practice" : `Round ${state.roundNumber} • Task #${state.taskNumber}`,
+        teamName: state.groups[state.activeGroupIndex]?.name || "Team 1",
+        items,
+      });
+    }
+
+    function startMission(isPractice = false) {
+      const lines = document.getElementById("word-bank-input").value
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      if (lines.length < 2) {
+        showModal(
+          "Not Enough Items",
+          "<p>Please enter at least <strong>2 words, phrases, or sentences</strong> before starting.</p>",
+          [{ label: "Got it", primary: true }],
+          { titleColor: "#fcd34d" }
+        );
+        return;
+      }
+
+      state.wordBank = lines;
+      const inputs = Array.from(document.querySelectorAll("#group-names-container input"));
+      state.groups = inputs.map((inp, i) => ({
+        name: inp.value.trim() || `Team ${i + 1}`,
+        score: 0,
+        attempted: 0,
+        passed: 0,
+        streak: 0,
+        bestStreak: 0,
+      }));
+      state.activeGroupIndex = 0;
+      state.difficulty = document.getElementById("difficulty-select").value;
+      state.timerSeconds = parseInt(document.getElementById("timer-select").value, 10) || 0;
+      state.decoyCount = parseInt(document.getElementById("decoy-select").value, 10) || 0;
+      state.shuffleWires = document.getElementById("shuffle-wires-toggle").checked;
+      state.isPractice = !!isPractice;
+      state.roundNumber = 1;
+      state.taskNumber = 1;
+      state.completedGroupsInRound = new Set();
+      state.tasksPassedTotal = 0;
+
+      document.getElementById("header-room-badge").textContent = `ROOM: ${state.roomCode}`;
+      setupTask();
+    }
+
+    function setupTask() {
+      let pool = shuffle(state.wordBank);
+      while (pool.length < 10) {
+        pool = pool.concat(shuffle(state.wordBank));
+      }
+      const chosenWords = pool.slice(0, 10);
+      const shuffledColors = shuffle(WIRE_COLORS);
+
+      state.currentCards = chosenWords.map((text, i) => ({
+        text,
+        colorObj: shuffledColors[i],
+      }));
+
+      const seqLen = Math.min(getSequenceLength(), 10);
+      state.targetSequence = shuffle([...Array(10).keys()]).slice(0, seqLen);
+
+      const baseWires = [...WIRE_COLORS, ...DECOY_COLORS.slice(0, state.decoyCount)];
+      state.displayedWires = state.shuffleWires ? shuffle(baseWires) : baseWires;
+
+      state.cutHistory = [];
+      state.cutProgress = 0;
+      state.cutColorIds = new Set();
+      state.revealAnswer = false;
+
+      document.getElementById("task-badge").textContent = state.isPractice
+        ? "Round 0 • Practice"
+        : `Round ${state.roundNumber} • Task #${state.taskNumber}`;
+      document.getElementById("listen-seq-count").textContent = seqLen;
+
+      updateActiveTeamLabels();
+      renderScoreboard();
+      renderCardsGrid();
+      updateRevealBar();
+      renderWiresBoard();
+      pushTeacherCueSync();
+      showScreen("screen-listen");
+    }
+
+    function renderCardsGrid() {
+      const grid = document.getElementById("cards-grid");
+      grid.innerHTML = "";
+      state.currentCards.forEach((card) => {
+        const el = document.createElement("div");
+        el.className = "word-card";
+        el.style.borderColor = `${card.colorObj.hex}88`;
+        el.innerHTML = `
+          <div class="word-card-topbar" style="background: linear-gradient(90deg, ${card.colorObj.dark}, ${card.colorObj.hex}, ${card.colorObj.dark});"></div>
+          <div class="word-card-head">
+            <span class="color-dot-lg" style="background: radial-gradient(circle at 30% 30%, #ffffff88, ${card.colorObj.hex} 45%, ${card.colorObj.dark});"></span>
+            <button type="button" class="btn btn-sm" title="Read this card aloud" style="padding: 4px 8px;">🔊</button>
+          </div>
+          <div class="word-card-text">${escapeHtml(card.text)}</div>
+        `;
+        el.querySelector("button").addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakText(card.text);
+        });
+        grid.appendChild(el);
+      });
+    }
+
+    function updateDeviceStatus() {
+      const led = document.getElementById("status-led");
+      const text = document.getElementById("device-status-text");
+      const slots = document.getElementById("wire-progress-slots");
+
+      if (state.cutProgress >= state.targetSequence.length && state.targetSequence.length > 0) {
+        led.className = "status-led safe";
+        text.textContent = "DEVICE DEFUSED";
+        text.style.color = "#4ade80";
+      } else {
+        led.className = "status-led";
+        text.textContent = `DEVICE ARMED (${state.cutProgress}/${state.targetSequence.length})`;
+        text.style.color = "#fcd34d";
+      }
+
+      slots.innerHTML = state.targetSequence.map((ci, i) => {
+        const filled = i < state.cutProgress;
+        const hex = state.currentCards[ci].colorObj.hex;
+        return `<div class="progress-slot ${filled ? "filled" : ""}" style="${filled ? `background:${hex};` : ""}">${i + 1}</div>`;
+      }).join("");
+    }
+
+    function updateRevealBar() {
+      const bar = document.getElementById("reveal-answer-bar");
+      const swatches = document.getElementById("reveal-swatches");
+      const btn = document.getElementById("btn-reveal-answer");
+
+      bar.classList.toggle("hidden", !state.revealAnswer);
+      btn.textContent = state.revealAnswer ? "🙈 Hide Answer" : "👁 Reveal Answer";
+
+      if (state.revealAnswer) {
+        swatches.innerHTML = state.targetSequence.map((ci, i) => {
+          const hex = state.currentCards[ci].colorObj.hex;
+          return `<span class="reveal-swatch" style="background:${hex};">${i + 1}</span>`;
+        }).join("");
+      }
+    }
+
+    function renderWiresBoard() {
+      const container = document.getElementById("wires-container");
+      container.innerHTML = "";
+      updateDeviceStatus();
+
+      const nextExpectedColorId = state.cutProgress < state.targetSequence.length
+        ? state.currentCards[state.targetSequence[state.cutProgress]].colorObj.id
+        : null;
+
+      (state.displayedWires.length ? state.displayedWires : WIRE_COLORS).forEach((color) => {
+        const isCut = state.cutColorIds.has(color.id);
+        const isNextReveal = state.revealAnswer && !isCut && color.id === nextExpectedColorId;
+
+        const row = document.createElement("div");
+        row.className = `wire-row ${isCut ? "wire-cut" : ""} ${isNextReveal ? "reveal-next" : ""}`;
+        const wireGrad = `linear-gradient(180deg, ${color.hex} 0%, ${color.hex} 58%, ${color.dark} 100%)`;
+
+        row.innerHTML = `
+          <div class="wire-terminal"></div>
+          <div class="wire-cable-wrap">
+            <div class="wire-half left" style="background: ${wireGrad};"></div>
+            <div class="wire-gap"><span class="cut-icon">✂️</span></div>
+            <div class="wire-half right" style="background: ${wireGrad};"></div>
+          </div>
+          <div class="wire-terminal"></div>
+          <button type="button" class="wire-snip-btn">${isCut ? "CUT" : "SNIP"}</button>
+        `;
+
+        row.addEventListener("click", () => handleWireCut(color, row));
+        container.appendChild(row);
+      });
+    }
+
+    function handleWireCut(colorObj, rowEl) {
+      if (state.cutColorIds.has(colorObj.id)) return;
+      state.cutColorIds.add(colorObj.id);
+      sfxSnip();
+
+      const spark = document.createElement("div");
+      spark.className = "spark-burst";
+      rowEl.appendChild(spark);
+      setTimeout(() => spark.remove(), 420);
+
+      const expectedCardIdx = state.targetSequence[state.cutProgress];
+      const expectedColor = state.currentCards[expectedCardIdx].colorObj;
+
+      if (colorObj.id === expectedColor.id) {
+        state.cutHistory.push({ colorId: colorObj.id, wasCorrect: true });
+        state.cutProgress++;
+        renderWiresBoard();
+
+        if (state.cutProgress === state.targetSequence.length) {
+          stopCountdownTimer();
+          sfxPass();
+          const activeGroup = state.groups[state.activeGroupIndex];
+
+          if (!state.isPractice) {
+            activeGroup.score += 1;
+            activeGroup.attempted += 1;
+            activeGroup.passed += 1;
+            activeGroup.streak += 1;
+            if (activeGroup.streak > activeGroup.bestStreak) activeGroup.bestStreak = activeGroup.streak;
+            state.tasksPassedTotal += 1;
+            renderScoreboard();
+          }
+
+          const seqHtml = state.targetSequence.map((ci, i) => {
+            const c = state.currentCards[ci];
+            return `<li style="display:flex;align-items:center;gap:10px;padding:4px 0;">
+              <span style="width:18px;height:18px;border-radius:999px;background:${c.colorObj.hex};border:1.5px solid #fff;flex-shrink:0;"></span>
+              <span style="font-family:var(--font-mono);font-size:12px;color:#94a3b8;">${i + 1}.</span>
+              <span style="font-weight:700;color:#fff;">${escapeHtml(c.text)}</span>
+            </li>`;
+          }).join("");
+
+          setTimeout(() => {
+            if (state.isPractice) {
+              showModal(
+                "🎯 PRACTICE COMPLETE!",
+                `<div style="text-align:center;margin-bottom:14px;">
+                   <div style="color:#4ade80;font-family:var(--font-mono);font-weight:900;font-size:19px;">GREAT WARM-UP!</div>
+                   <p style="color:#cbd5e1;margin-top:4px;">No scores or rounds were affected. Ready for Round 1?</p>
+                 </div>
+                 <div style="background:var(--bg-deep);border:1px solid var(--border);border-radius:12px;padding:12px;">
+                   <ul style="list-style:none;">${seqHtml}</ul>
+                 </div>`,
+                [
+                  { label: "Another Practice Task", onClick: () => setupTask() },
+                  {
+                    label: "Start Round 1 →",
+                    primary: true,
+                    onClick: () => {
+                      state.isPractice = false;
+                      state.roundNumber = 1;
+                      state.taskNumber = 1;
+                      state.completedGroupsInRound = new Set();
+                      setupTask();
+                    }
+                  }
+                ],
+                { titleColor: "#fcd34d", hideCloseX: true }
+              );
+              return;
+            }
+
+            showModal(
+              "✅ TASK PASSED!",
+              `<div style="text-align:center;margin-bottom:14px;">
+                 <div style="color:#4ade80;font-family:var(--font-mono);font-weight:900;font-size:20px;">DEVICE DEFUSED!</div>
+                 <p style="color:#cbd5e1;margin-top:4px;"><strong style="color:#fcd34d;">${escapeHtml(activeGroup.name)}</strong> earned <strong>+1 point</strong>!</p>
+               </div>
+               <div style="background:var(--bg-deep);border:1px solid var(--border);border-radius:12px;padding:12px;">
+                 <ul style="list-style:none;">${seqHtml}</ul>
+               </div>`,
+              [
+                {
+                  label: "Next Task (Same Group)",
+                  onClick: () => {
+                    state.taskNumber++;
+                    setupTask();
+                  }
+                },
+                {
+                  label: "Next Task & Next Group →",
+                  primary: true,
+                  onClick: () => {
+                    markGroupTurnComplete();
+                    state.activeGroupIndex = (state.activeGroupIndex + 1) % state.groups.length;
+                    state.taskNumber++;
+                    setupTask();
+                  }
+                }
+              ],
+              { titleColor: "#4ade80", hideCloseX: true }
+            );
+          }, 260);
+        } else {
+          sfxBeep();
+        }
+      } else {
+        state.cutHistory.push({ colorId: colorObj.id, wasCorrect: false });
+        triggerMissionFailed(colorObj, "WRONG WIRE CUT!");
+      }
+    }
+
+    function triggerMissionFailed(colorObj, reasonTitle = "WRONG WIRE CUT!") {
+      stopCountdownTimer();
+      sfxFail();
+
+      if (!state.isPractice) {
+        const activeGroup = state.groups[state.activeGroupIndex];
+        activeGroup.attempted += 1;
+        activeGroup.streak = 0;
+      }
+
+      const housing = document.getElementById("device-housing");
+      housing.classList.remove("shake");
+      void housing.offsetWidth;
+      housing.classList.add("shake");
+      renderWiresBoard();
+
+      const detailHtml = colorObj
+        ? `<p style="color:#cbd5e1;">You cut the <span style="display:inline-block;width:16px;height:16px;border-radius:999px;vertical-align:middle;border:1.5px solid #fff;background:${colorObj.hex};margin:0 4px;"></span> wire and triggered the alarm.</p>`
+        : `<p style="color:#cbd5e1;">The countdown timer reached <strong>0</strong> and triggered the alarm.</p>`;
+
+      setTimeout(() => {
+        showModal(
+          "💥 MISSION FAILED!",
+          `<div style="text-align:center;">
+             <div style="color:#f87171;font-family:var(--font-mono);font-weight:900;font-size:20px;margin-bottom:8px;">${reasonTitle}</div>
+             ${detailHtml}
+           </div>`,
+          [
+            {
+              label: "Return to Words",
+              onClick: () => {
+                state.cutHistory = [];
+                state.cutProgress = 0;
+                state.cutColorIds = new Set();
+                renderWiresBoard();
+                showScreen("screen-listen");
+              }
+            },
+            {
+              label: "Try Again (Reset)",
+              primary: true,
+              onClick: () => {
+                state.cutHistory = [];
+                state.cutProgress = 0;
+                state.cutColorIds = new Set();
+                renderWiresBoard();
+                startCountdownTimer();
+              }
+            },
+            {
+              label: "Skip to Next Task",
+              onClick: () => {
+                if (state.isPractice) {
+                  state.isPractice = false;
+                  state.roundNumber = 1;
+                  state.taskNumber = 1;
+                  state.completedGroupsInRound = new Set();
+                } else {
+                  markGroupTurnComplete();
+                  state.activeGroupIndex = (state.activeGroupIndex + 1) % state.groups.length;
+                  state.taskNumber++;
+                }
+                setupTask();
+              }
+            }
+          ],
+          { titleColor: "#f87171", hideCloseX: true }
+        );
+      }, 300);
+    }
+
+    // =========================================================================
+    // TEACHER CUE MODAL (LOCAL FALLBACK - VISUAL SWATCHES ONLY)
+    // =========================================================================
+    function openTeacherCueModal() {
+      const rows = state.targetSequence.map((ci, i) => {
+        const c = state.currentCards[ci];
+        return `<li style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg-deep);border:1px solid var(--border);border-radius:12px;">
+          <span style="width:28px;height:28px;border-radius:999px;background:${c.colorObj.hex};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;font-weight:900;color:#fff;flex-shrink:0;">${i + 1}</span>
+          <span style="font-size:16px;font-weight:700;color:#fff;">${escapeHtml(c.text)}</span>
+        </li>`;
+      }).join("");
+
+      showModal(
+        `📋 Teacher Cue — Room ${state.roomCode}`,
+        `<p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">
+           Active Team: <strong style="color:#fcd34d;">${escapeHtml(state.groups[state.activeGroupIndex]?.name || "Team 1")}</strong>
+           • Open <strong>iPad Cue Mode</strong> on your tablet and enter room <strong style="color:#d8b4fe;font-family:var(--font-mono);">${state.roomCode}</strong>.
+         </p>
+         <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">${rows}</ul>`,
+        [
+          {
+            label: "🔊 Read All Aloud",
+            onClick: () => speakSequenceItems(state.targetSequence.map((ci) => state.currentCards[ci].text))
+          },
+          { label: "Close", primary: true }
+        ],
+        { titleColor: "#22d3ee" }
+      );
+    }
+
+    // =========================================================================
+    // SECRET AGENT RANKS & VICTORY SCREEN
+    // =========================================================================
+    function getAgentRank(score) {
+      if (score >= 10) return { title: "MASTER SPY", badge: "🏆" };
+      if (score >= 7)  return { title: "SPECIAL AGENT", badge: "🌟" };
+      if (score >= 4)  return { title: "FIELD AGENT", badge: "🎖" };
+      if (score >= 2)  return { title: "ROOKIE", badge: "🛡" };
+      return { title: "TRAINEE", badge: "🔰" };
+    }
+
+    function showVictoryScreen() {
+      stopCountdownTimer();
+      document.getElementById("victory-total-tasks").textContent = state.tasksPassedTotal;
+
+      const sorted = [...state.groups].sort((a, b) => b.score - a.score);
+      const maxScore = sorted[0]?.score ?? 0;
+      const board = document.getElementById("victory-leaderboard");
+      board.innerHTML = "";
+
+      sorted.forEach((g) => {
+        const isWinner = g.score === maxScore && maxScore > 0;
+        const rank = getAgentRank(g.score);
+        const accuracy = g.attempted > 0 ? Math.round((g.passed / g.attempted) * 100) : 0;
+
+        const card = document.createElement("div");
+        card.className = `rank-card ${isWinner ? "winner" : ""}`;
+        card.innerHTML = `
+          <div class="row-flex" style="flex-wrap:nowrap;min-width:0;">
+            <div class="rank-badge-icon">${rank.badge}</div>
+            <div style="min-width:0;">
+              <div style="font-size:18px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(g.name)}</div>
+              <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:${isWinner ? "#fcd34d" : "#94a3b8"};">${rank.title}</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:#cbd5e1;margin-top:2px;">Acc: ${accuracy}% • Streak: ${g.bestStreak}</div>
+            </div>
+          </div>
+          <div class="rank-score">${g.score}</div>
+        `;
+        board.appendChild(card);
+      });
+
+      sfxPass();
+      showScreen("screen-victory");
+    }
+
+    // =========================================================================
+    // iPad TEACHER CUE COMPANION MODE
+    // =========================================================================
+    function openCueCompanion(prefillRoom = "") {
+      const inp = document.getElementById("cue-room-input");
+      inp.value = (prefillRoom || state.roomCode || "").toUpperCase().slice(0, 4);
+      showScreen("screen-cue-companion");
+      if (inp.value.length === 4) connectCueRoom(inp.value);
+    }
+    window.__openCueCompanion = openCueCompanion;
+
+    function connectCueRoom(code) {
+      const status = document.getElementById("cue-sync-status");
+      const clean = (code || "").toUpperCase().trim();
+      if (clean.length !== 4) {
+        status.textContent = "Enter a 4-letter code";
+        status.style.color = "#f87171";
+        return;
+      }
+      status.textContent = `Listening to ${clean}...`;
+      status.style.color = "#22d3ee";
+
+      if (!window.__wireSync) return;
+      window.__wireSync.listenCue(
+        clean,
+        (data) => {
+          status.textContent = `Synced (${clean})`;
+          status.style.color = "#4ade80";
+          document.getElementById("cue-live-round").textContent = data.roundLabel || "";
+          document.getElementById("cue-live-team").textContent = data.teamName || "";
+          const items = Array.isArray(data.items) ? data.items : [];
+          state.cueLiveItems = items;
+
+          document.getElementById("cue-live-swatches").innerHTML = items.map((it, i) =>
+            `<div class="cue-num-circle" style="background:${it.hex};">${i + 1}</div>`
+          ).join("");
+
+          document.getElementById("cue-live-items").innerHTML = items.map((it, i) =>
+            `<div class="cue-item-card">
+               <span class="cue-num-circle" style="background:${it.hex};">${i + 1}</span>
+               <div style="font-size:20px;font-weight:800;color:#fff;line-height:1.35;">${escapeHtml(it.text)}</div>
+             </div>`
+          ).join("");
+        },
+        (err) => {
+          status.textContent = err || "Sync unavailable";
+          status.style.color = "#fcd34d";
+        }
+      );
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.getElementById("modal-close-x").addEventListener("click", closeModal);
+    document.getElementById("word-bank-input").addEventListener("input", updateWordCount);
+    document.getElementById("group-count-select").addEventListener("change", renderGroupInputs);
+
+    document.getElementById("btn-load-sample").addEventListener("click", () => {
+      document.getElementById("word-bank-input").value = DEFAULT_WORDS.join("\n");
+      updateWordCount();
+    });
+
+    document.getElementById("btn-clear-words").addEventListener("click", () => {
+      document.getElementById("word-bank-input").value = "";
+      updateWordCount();
+    });
+
+    // Presets
+    document.getElementById("btn-save-preset").addEventListener("click", () => {
+      const name = document.getElementById("preset-name-input").value.trim();
+      const lines = document.getElementById("word-bank-input").value.split("\n").map((s) => s.trim()).filter(Boolean);
+      if (!name) {
+        showModal("Preset Name Required", "<p>Please enter a name for your word list preset.</p>", [{ label: "OK", primary: true }]);
+        return;
+      }
+      if (!lines.length) {
+        showModal("Empty Word List", "<p>Please add at least one item before saving.</p>", [{ label: "OK", primary: true }]);
+        return;
+      }
+      const presets = getPresets();
+      presets[name] = lines;
+      savePresets(presets);
+      renderPresetsDropdown();
+      document.getElementById("preset-select").value = name;
+      document.getElementById("preset-name-input").value = "";
+    });
+
+    document.getElementById("btn-load-preset").addEventListener("click", () => {
+      const name = document.getElementById("preset-select").value;
+      const presets = getPresets();
+      if (!name || !presets[name]) return;
+      document.getElementById("word-bank-input").value = presets[name].join("\n");
+      updateWordCount();
+    });
+
+    document.getElementById("btn-delete-preset").addEventListener("click", () => {
+      const name = document.getElementById("preset-select").value;
+      if (!name) return;
+      const presets = getPresets();
+      delete presets[name];
+      savePresets(presets);
+      renderPresetsDropdown();
+    });
+
+    // Header Controls
+    document.getElementById("btn-mute").addEventListener("click", () => {
+      state.isMuted = !state.isMuted;
+      document.getElementById("btn-mute").textContent = state.isMuted ? "🔇 SFX Off" : "🔊 SFX On";
+    });
+
+    document.getElementById("btn-fullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    document.getElementById("btn-end-mission").addEventListener("click", () => {
+      showModal(
+        "End Mission?",
+        "<p>Stop the game now and view the final leaderboard &amp; Secret Agent Ranks?</p>",
+        [
+          { label: "Keep Playing" },
+          { label: "View Mission Report", primary: true, onClick: showVictoryScreen }
+        ],
+        { titleColor: "#fcd34d" }
+      );
+    });
+
+    document.getElementById("btn-teacher-cue").addEventListener("click", openTeacherCueModal);
+    document.getElementById("btn-open-ipad-cue").addEventListener("click", () => openCueCompanion(state.roomCode));
+    document.getElementById("btn-launch-cue-mode").addEventListener("click", () => openCueCompanion(state.roomCode));
+    document.getElementById("btn-exit-cue-mode").addEventListener("click", () => showScreen("screen-setup"));
+    document.getElementById("btn-connect-cue-room").addEventListener("click", () => {
+      connectCueRoom(document.getElementById("cue-room-input").value);
+    });
+    document.getElementById("btn-cue-read-all").addEventListener("click", () => {
+      speakSequenceItems(state.cueLiveItems.map((it) => it.text));
+    });
+
+    // Launch & Gameplay
+    document.getElementById("btn-start-mission").addEventListener("click", () => startMission(false));
+    document.getElementById("btn-start-practice").addEventListener("click", () => startMission(true));
+
+    document.getElementById("btn-play-sequence").addEventListener("click", () => {
+      speakSequenceItems(state.targetSequence.map((ci) => state.currentCards[ci].text));
+    });
+
+    document.getElementById("btn-go-to-wires").addEventListener("click", () => {
+      sfxBeep();
+      showScreen("screen-wires");
+      startCountdownTimer();
+    });
+
+    document.getElementById("btn-back-to-listen").addEventListener("click", () => {
+      stopCountdownTimer();
+      showScreen("screen-listen");
+    });
+
+    document.getElementById("btn-undo-wire").addEventListener("click", () => {
+      if (!state.cutHistory.length) return;
+      const last = state.cutHistory.pop();
+      state.cutColorIds.delete(last.colorId);
+      if (last.wasCorrect && state.cutProgress > 0) state.cutProgress--;
+      renderWiresBoard();
+    });
+
+    document.getElementById("btn-reset-wires").addEventListener("click", () => {
+      state.cutHistory = [];
+      state.cutProgress = 0;
+      state.cutColorIds = new Set();
+      renderWiresBoard();
+      startCountdownTimer();
+    });
+
+    document.getElementById("btn-reveal-answer").addEventListener("click", () => {
+      state.revealAnswer = !state.revealAnswer;
+      updateRevealBar();
+      renderWiresBoard();
+    });
+
+    document.getElementById("btn-play-again").addEventListener("click", () => {
+      state.groups.forEach((g) => {
+        g.score = 0;
+        g.attempted = 0;
+        g.passed = 0;
+        g.streak = 0;
+        g.bestStreak = 0;
+      });
+      state.activeGroupIndex = 0;
+      state.roundNumber = 1;
+      state.taskNumber = 1;
+      state.isPractice = false;
+      state.completedGroupsInRound = new Set();
+      state.tasksPassedTotal = 0;
+      setupTask();
+    });
+
+    document.getElementById("btn-back-to-setup").addEventListener("click", () => showScreen("screen-setup"));
+
+    // Boot
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("word-bank-input").value = DEFAULT_WORDS.join("\n");
+      document.getElementById("setup-room-code").textContent = state.roomCode;
+      document.getElementById("header-room-badge").textContent = `ROOM: ${state.roomCode}`;
+      updateWordCount();
+      renderPresetsDropdown();
+      renderGroupInputs();
+      showScreen("screen-setup");
+    });
+  </script>
+</body>
+</html>
